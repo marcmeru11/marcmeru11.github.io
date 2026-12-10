@@ -9,6 +9,7 @@
         "github": "https://github.com/marcmeru11/Formulane",
         "link": "https://chromewebstore.google.com/detail/bbakajdpnndfiikameiphgolljmiddjo",
         "icon": "logo-chrome",
+        "downloads": "15+",
         "image": "assets/img/formulane.png"
     },
     {
@@ -21,7 +22,7 @@
         "github": "https://github.com/marcmeru11/HKSEasyMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/588",
         "icon": "game-controller-outline",
-        "downloads": "1100+",
+        "downloads": "1300+",
         "image": "assets/img/easyMod.webp"
     },
     {
@@ -34,7 +35,7 @@
         "github": "https://github.com/marcmeru11/HKSEnhancedEggOfFlealiaMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/628",
         "icon": "game-controller-outline",
-        "downloads": "1300+",
+        "downloads": "1700+",
         "image": "assets/img/eggFlealia.webp"
     },
     {
@@ -108,5 +109,17 @@
         "link": "https://marcmeru.dev/mindlink",
         "icon": "game-controller-outline",
         "image": "assets/img/mindlink.png"
+    },
+    {
+        "id": 11,
+        "title": "Image Composition and Vulnerability Analysis Pipeline",
+        "category": "Cybersecurity Vulnerability_Analysis DevOps Linux Team_Project",
+        "desc": "A security-analysis pipeline for Yocto/Linux images that combines SBOM generation, CVE matching, ELF hardening checks, and static CWE analysis.",
+        "fullDesc": "Developed as a team class project at Central Connecticut State University (CCSU) during my exchange semester. The project began with seven students and was completed by six. It analyzes Linux root filesystem archives by safely extracting their contents, generating an SPDX software bill of materials (SBOM) with Syft, matching packages against known vulnerabilities with Grype, and checking ELF binaries for hardening properties and suspected weaknesses with cwe_checker and Ghidra. The pipeline produces machine-readable reports and supports containerized runs with Docker.",
+        "tech": ["Python", "Java", "Docker", "Syft", "Grype", "cwe_checker", "Ghidra", "SPDX", "Yocto", "Linux"],
+        "github": "https://github.com/Central-Cybersecurity-Center/Image-Composition-and-Vulnerability-Analysis-Pipeline",
+        "link": "",
+        "icon": "shield-checkmark-outline",
+        "image": "assets/img/yocto-image-analyzer.png"
     }
 ]
