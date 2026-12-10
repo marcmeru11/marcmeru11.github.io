@@ -116,7 +116,7 @@
         "category": "Cybersecurity Vulnerability_Analysis DevOps Linux Team_Project",
         "desc": "A security-analysis pipeline for Yocto/Linux images that combines SBOM generation, CVE matching, ELF hardening checks, and static CWE analysis.",
         "fullDesc": "Developed as a team class project at Central Connecticut State University (CCSU) during my exchange semester. The project began with seven students and was completed by six. It analyzes Linux root filesystem archives by safely extracting their contents, generating an SPDX software bill of materials (SBOM) with Syft, matching packages against known vulnerabilities with Grype, and checking ELF binaries for hardening properties and suspected weaknesses with cwe_checker and Ghidra. The pipeline produces machine-readable reports and supports containerized runs with Docker.",
-        "tech": ["Python", "Java", "Docker", "Syft", "Grype", "cwe_checker", "Ghidra", "SPDX", "Yocto", "Linux"],
+        "tech": ["Python", "Java", "Docker", "Syft", "Grype", "Ghidra", "Yocto", "Linux"],
         "github": "https://github.com/Central-Cybersecurity-Center/Image-Composition-and-Vulnerability-Analysis-Pipeline",
         "link": "",
         "icon": "shield-checkmark-outline",
