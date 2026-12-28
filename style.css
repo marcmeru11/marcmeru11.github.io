@@ -220,7 +220,7 @@ h2 {
 
 /* About Section */
 .about {
-  background: var(--bg);
+  background: transparent;
 }
 
 .about-content {
@@ -1053,10 +1053,10 @@ h2 {
 }
 .category-filter { justify-content: flex-start; gap: .45rem; margin-bottom: 1.2rem; }
 .filter-btn { padding: .42rem .8rem; font-size: var(--text-small); }
-/* Project cards use the same two-column geometry and gutter as skill cards. */
+/* Project cards are denser than skill cards: four across on desktop. */
 .featured-grid, .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: clamp(.85rem, 1.4vw, 1.25rem);
 }
@@ -1223,7 +1223,12 @@ h2 {
   .nav-links a { font-size: 1rem; }
   .burger { display: block; }
 }
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
+  .featured-grid, .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
   .featured-grid, .projects-grid {
     grid-template-columns: 1fr;
   }
