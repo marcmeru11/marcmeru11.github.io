@@ -1109,7 +1109,6 @@ h2 {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  min-height: calc(2 * 1.3em);
   overflow: hidden;
 }
 .project-meta-row {
@@ -1120,7 +1119,6 @@ h2 {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   line-clamp: 4;
-  min-height: calc(4 * 1.55em);
   overflow: hidden;
 }
 .project-info .tech-tags {
