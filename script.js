@@ -186,8 +186,15 @@ function openProjectModal(project) {
     if (github) modalGithub.href = github;
     if (link) modalLink.href = link;
 
-    modalDownloads.hidden = !project.downloads;
-    modalDownloads.textContent = project.downloads ? '↓ ' + project.downloads + ' downloads' : '';
+    const hasDownloads = Boolean(project.downloads);
+    modalDownloads.hidden = !hasDownloads;
+    if (hasDownloads) {
+        modalDownloads.style.removeProperty('display');
+        modalDownloads.textContent = '↓ ' + project.downloads + ' downloads';
+    } else {
+        modalDownloads.textContent = '';
+        modalDownloads.style.setProperty('display', 'none', 'important');
+    }
 
     modalImageContainer.replaceChildren();
     if (project.image) {
