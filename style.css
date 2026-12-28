@@ -1111,9 +1111,6 @@ h2 {
   line-clamp: 2;
   overflow: hidden;
 }
-.project-meta-row {
-  min-height: 1.2em;
-}
 .project-info p {
   display: -webkit-box;
   -webkit-box-orient: vertical;
