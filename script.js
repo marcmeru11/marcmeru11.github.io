@@ -1,201 +1,15 @@
-// --- Constants & State ---
+// Portfolio interactions and project rendering.
 const burger = document.querySelector('.burger');
 const navLinks = document.querySelector('.nav-links');
-const categoryFilter = document.querySelector('.category-filter');
-const projectsGrid = document.querySelector('.projects-grid');
-const typingText = document.querySelector('.typing-text');
 const header = document.querySelector('header');
+const featuredGrid = document.querySelector('.featured-grid');
+const projectsGrid = document.querySelector('.projects-grid');
+const categoryFilter = document.querySelector('.category-filter');
+const featuredTab = document.querySelector('#featured-tab');
+const allTab = document.querySelector('#all-tab');
+const featuredPanel = document.querySelector('#featured-panel');
+const allPanel = document.querySelector('#all-panel');
 
-// --- Mobile Menu ---
-burger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    burger.classList.toggle('open');
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        burger.classList.remove('open');
-    });
-});
-
-// --- Category Filtering (Event Delegation) ---
-categoryFilter.addEventListener('click', (e) => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-
-    // Update active state
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filter = btn.getAttribute('data-filter');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectCards.forEach(card => {
-        const categories = card.getAttribute('data-category').split(' ');
-
-        if (filter === 'all' || categories.includes(filter)) {
-            card.style.display = 'flex';
-            setTimeout(() => {
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0) scale(1)';
-            }, 10);
-        } else {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px) scale(0.95)';
-            setTimeout(() => {
-                card.style.display = 'none';
-            }, 400);
-        }
-    });
-});
-
-// --- Scroll Animations (Simple AOS Implementation) ---
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('aos-animate');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('[data-aos]').forEach(el => {
-    observer.observe(el);
-});
-
-// --- Sticky Header Effect ---
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        header.style.padding = '0.5rem 0';
-        header.style.background = 'rgba(3, 0, 20, 0.9)';
-    } else {
-        header.style.padding = '1.25rem 0';
-        header.style.background = 'rgba(3, 0, 20, 0.7)';
-    }
-});
-
-// --- Typing Animation ---
-const words = ['Computer Science Student', 'Fullstack Enthusiast'];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typeSpeed = 100;
-
-function typeEffect() {
-    const currentWord = words[wordIndex];
-    if (isDeleting) {
-        typingText.textContent = currentWord.substring(0, charIndex - 1);
-        charIndex--;
-        typeSpeed = 50;
-    } else {
-        typingText.textContent = currentWord.substring(0, charIndex + 1);
-        charIndex++;
-        typeSpeed = 100;
-    }
-
-    if (!isDeleting && charIndex === currentWord.length) {
-        isDeleting = true;
-        typeSpeed = 2000;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        typeSpeed = 500;
-    }
-    setTimeout(typeEffect, typeSpeed);
-}
-
-// --- Smooth Scrolling ---
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (!href || href === '#' || !href.startsWith('#')) return;
-
-        const target = document.querySelector(href);
-        if (target) {
-            e.preventDefault();
-            const headerOffset = 80;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-        }
-    });
-});
-
-// --- Dynamic Content Loading ---
-async function loadProjects() {
-    try {
-        const response = await fetch('assets/proyects.json');
-        if (!response.ok) throw new Error('Load failed');
-        const projects = await response.json();
-
-        renderFilters(projects);
-        renderProjects(projects);
-    } catch (error) {
-        console.error('Load Error:', error);
-        projectsGrid.innerHTML = '<p>Error loading projects.</p>';
-    }
-}
-
-function renderFilters(projects) {
-    const categoriesSet = new Set();
-    projects.forEach(p => {
-        p.category.split(' ').forEach(cat => categoriesSet.add(cat));
-    });
-
-    let html = `<button class="filter-btn active" data-filter="all">All</button>`;
-    categoriesSet.forEach(cat => {
-        const label = cat.replace(/_/g, ' ');
-        html += `<button class="filter-btn" data-filter="${cat}">${label}</button>`;
-    });
-    categoryFilter.innerHTML = html;
-}
-
-function renderProjects(projects) {
-    projectsGrid.innerHTML = '';
-    projects.forEach(project => {
-        const card = document.createElement('div');
-        card.className = 'project-card';
-        card.setAttribute('data-category', project.category);
-        card.setAttribute('data-aos', '');
-        card.setAttribute('data-title', project.title);
-        card.setAttribute('data-full-desc', project.fullDesc);
-        card.setAttribute('data-tech', project.tech.join(', '));
-        card.setAttribute('data-github', project.github);
-        card.setAttribute('data-link', project.link);
-        if (project.downloads) card.setAttribute('data-downloads', project.downloads);
-        if (project.image) card.setAttribute('data-image', project.image);
-
-        card.innerHTML = `
-            <div class="project-image">
-                ${project.image ? `<img src="${project.image}" alt="${project.title}"><div class="image-overlay"></div>` : `<ion-icon name="${project.icon}"></ion-icon>`}
-            </div>
-            <div class="project-info">
-                <div class="project-header">
-                    <h3>${project.title}</h3>
-                </div>
-                <div class="project-meta-row">
-                    ${project.downloads ? `<span class="card-downloads"><ion-icon name="download-outline"></ion-icon>${project.downloads}</span>` : ''}
-                    <div class="project-links">
-                        ${project.github ? `<a href="${project.github}" target="_blank" class="card-link" title="GitHub Repository"><ion-icon name="logo-github"></ion-icon></a>` : ''}
-                        ${project.link ? `<a href="${project.link}" target="_blank" class="card-link" title="Visit Project"><ion-icon name="open-outline"></ion-icon></a>` : ''}
-                    </div>
-                </div>
-                <p>${project.desc}</p>
-                <div class="tech-tags">${project.tech.map(t => `<span>${t}</span>`).join('')}</div>
-            </div>
-        `;
-        projectsGrid.appendChild(card);
-        observer.observe(card);
-    });
-}
-
-// --- Modal Logic ---
 const modal = document.getElementById('project-modal');
 const modalTitle = document.getElementById('modal-title');
 const modalDesc = document.getElementById('modal-description');
@@ -204,109 +18,263 @@ const modalGithub = document.getElementById('modal-github');
 const modalLink = document.getElementById('modal-link');
 const modalClose = document.querySelector('#project-modal .modal-close');
 const modalOverlay = document.querySelector('#project-modal .modal-overlay');
-const modalIcon = document.getElementById('modal-project-icon');
 const modalDownloads = document.getElementById('modal-downloads');
 const modalImageContainer = document.getElementById('modal-image-container');
 const modalViewFull = document.getElementById('modal-view-full');
-
-// --- Lightbox Logic ---
 const lightboxModal = document.getElementById('lightbox-modal');
 const lightboxImage = document.getElementById('lightbox-image');
 const lightboxClose = document.querySelector('#lightbox-modal .modal-close');
 const lightboxOverlay = document.querySelector('#lightbox-modal .modal-overlay');
 
-function openProjectModal(card) {
-    const title = card.getAttribute('data-title');
-    const fullDesc = card.getAttribute('data-full-desc');
-    const tech = card.getAttribute('data-tech');
-    const github = card.getAttribute('data-github');
-    const link = card.getAttribute('data-link');
-    const categories = card.getAttribute('data-category') || '';
-    const image = card.getAttribute('data-image');
+let lastFocusedElement = null;
+let projects = [];
 
-    modalTitle.textContent = title;
-    modalDesc.textContent = fullDesc;
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('aos-animate');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-    modalTags.innerHTML = '';
-    if (tech) {
-        tech.split(',').forEach(t => {
-            const span = document.createElement('span');
-            span.textContent = t.trim();
-            modalTags.appendChild(span);
-        });
+document.querySelectorAll('[data-aos]').forEach(element => observer.observe(element));
+
+function safeExternalUrl(value) {
+    if (!value) return '';
+    try {
+        const url = new URL(value, window.location.href);
+        return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+    } catch {
+        return '';
+    }
+}
+
+function createProjectCard(project, featured = false) {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'View project: ' + project.title);
+    card.dataset.projectId = project.id;
+    card.dataset.category = project.category || '';
+
+    const image = document.createElement('div');
+    image.className = 'project-image';
+    if (project.image) {
+        const img = document.createElement('img');
+        img.src = project.image;
+        img.alt = project.title + ' project preview';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        image.append(img);
+        const overlay = document.createElement('div');
+        overlay.className = 'image-overlay';
+        image.append(overlay);
+    } else {
+        const icon = document.createElement('ion-icon');
+        icon.name = project.icon || 'folder-open-outline';
+        icon.setAttribute('aria-hidden', 'true');
+        image.append(icon);
     }
 
-    modalGithub.style.display = github ? 'flex' : 'none';
-    if (github) modalGithub.href = github;
+    const info = document.createElement('div');
+    info.className = 'project-info';
+    const title = document.createElement('h3');
+    title.textContent = project.title;
+    const meta = document.createElement('div');
+    meta.className = 'project-meta-row';
+    if (project.downloads) {
+        const downloads = document.createElement('span');
+        downloads.className = 'card-downloads';
+        downloads.textContent = '↓ ' + project.downloads + ' downloads';
+        meta.append(downloads);
+    }
+    const description = document.createElement('p');
+    description.textContent = project.desc || '';
+    const tags = document.createElement('div');
+    tags.className = 'tech-tags';
+    (project.tech || []).forEach(technology => {
+        const tag = document.createElement('span');
+        tag.textContent = technology;
+        tags.append(tag);
+    });
+    info.append(title, meta, description, tags);
+    card.append(image, info);
+    if (featured) card.classList.add('featured-card');
+    card.addEventListener('click', () => openProjectModal(project));
+    card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openProjectModal(project);
+        }
+    });
+    observer.observe(card);
+    return card;
+}
 
-    modalLink.style.display = link ? 'flex' : 'none';
+function renderFilters(items) {
+    categoryFilter.replaceChildren();
+    const categories = [...new Set(items.flatMap(project => (project.category || '').split(' ').filter(Boolean)))].sort();
+    const filters = ['all', ...categories];
+    filters.forEach(category => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'filter-btn' + (category === 'all' ? ' active' : '');
+        button.dataset.filter = category;
+        button.textContent = category === 'all' ? 'All' : category.replace(/_/g, ' ');
+        button.setAttribute('aria-pressed', category === 'all' ? 'true' : 'false');
+        categoryFilter.append(button);
+    });
+}
+
+function renderProjects(items) {
+    featuredGrid.replaceChildren();
+    projectsGrid.replaceChildren();
+    const featured = items.filter(project => project.highlighted === true)
+        .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER));
+    featured.forEach(project => featuredGrid.append(createProjectCard(project, true)));
+    items.forEach(project => projectsGrid.append(createProjectCard(project)));
+    renderFilters(items);
+}
+
+function setProjectTab(tab) {
+    const showFeatured = tab === 'featured';
+    featuredTab.classList.toggle('active', showFeatured);
+    allTab.classList.toggle('active', !showFeatured);
+    featuredTab.setAttribute('aria-selected', String(showFeatured));
+    allTab.setAttribute('aria-selected', String(!showFeatured));
+    featuredPanel.hidden = !showFeatured;
+    allPanel.hidden = showFeatured;
+    featuredPanel.classList.toggle('active', showFeatured);
+    allPanel.classList.toggle('active', !showFeatured);
+}
+
+featuredTab.addEventListener('click', () => setProjectTab('featured'));
+allTab.addEventListener('click', () => setProjectTab('all'));
+
+categoryFilter.addEventListener('click', event => {
+    const button = event.target.closest('.filter-btn');
+    if (!button) return;
+    categoryFilter.querySelectorAll('.filter-btn').forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+    });
+    const filter = button.dataset.filter;
+    projectsGrid.querySelectorAll('.project-card').forEach(card => {
+        const categories = (card.dataset.category || '').split(' ');
+        card.hidden = filter !== 'all' && !categories.includes(filter);
+    });
+});
+
+function openProjectModal(project) {
+    lastFocusedElement = document.activeElement;
+    modalTitle.textContent = project.title;
+    modalDesc.textContent = project.fullDesc || project.desc || '';
+    modalTags.replaceChildren();
+    (project.tech || []).forEach(technology => {
+        const tag = document.createElement('span');
+        tag.textContent = technology;
+        modalTags.append(tag);
+    });
+
+    const github = safeExternalUrl(project.github);
+    const link = safeExternalUrl(project.link);
+    modalGithub.hidden = !github;
+    modalLink.hidden = !link;
+    if (github) modalGithub.href = github;
     if (link) modalLink.href = link;
 
-    const icon = categories.includes('mobile') ? 'logo-android' : 
-                 categories.includes('backend') ? 'server-outline' : 'folder-open-outline';
-    
-    // Modal Image/Icon handling
-    if (image) {
-        modalImageContainer.innerHTML = `<img src="${image}" alt="${title}">`;
-        modalViewFull.style.display = 'flex';
-    } else {
-        modalImageContainer.innerHTML = `<ion-icon name="${icon}"></ion-icon>`;
-        modalViewFull.style.display = 'none';
-    }
+    modalDownloads.hidden = !project.downloads;
+    modalDownloads.textContent = project.downloads ? '↓ ' + project.downloads + ' downloads' : '';
 
-    // Downloads badge
-    const downloads = card.getAttribute('data-downloads');
-    if (downloads) {
-        modalDownloads.style.display = 'flex';
-        modalDownloads.innerHTML = `<ion-icon name="download-outline"></ion-icon> ${downloads} Downloads`;
+    modalImageContainer.replaceChildren();
+    if (project.image) {
+        const image = document.createElement('img');
+        image.src = project.image;
+        image.alt = project.title + ' project image';
+        modalImageContainer.append(image);
+        modalViewFull.hidden = false;
     } else {
-        modalDownloads.style.display = 'none';
+        const icon = document.createElement('ion-icon');
+        icon.name = project.icon || 'folder-open-outline';
+        modalImageContainer.append(icon);
+        modalViewFull.hidden = true;
     }
 
     modal.classList.add('active');
     document.body.classList.add('modal-open');
+    modalClose.focus();
 }
 
-projectsGrid.addEventListener('click', (e) => {
-    // If the click was on a card link, don't open the modal
-    if (e.target.closest('.card-link')) return;
-
-    const card = e.target.closest('.project-card');
-    if (card) openProjectModal(card);
-});
-
-modalClose.addEventListener('click', () => {
+function closeProjectModal() {
     modal.classList.remove('active');
     document.body.classList.remove('modal-open');
-});
+    if (lastFocusedElement) lastFocusedElement.focus();
+}
 
-modalOverlay.addEventListener('click', () => {
-    modal.classList.remove('active');
-    document.body.classList.remove('modal-open');
+modalClose.addEventListener('click', closeProjectModal);
+modalOverlay.addEventListener('click', closeProjectModal);
+modalViewFull.addEventListener('click', () => {
+    const image = modalImageContainer.querySelector('img');
+    if (!image) return;
+    lightboxImage.src = image.src;
+    lightboxModal.classList.add('active');
+    document.body.classList.add('lightbox-open');
+    lightboxClose.focus();
 });
+function closeLightbox() {
+    lightboxModal.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
+}
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxOverlay.addEventListener('click', closeLightbox);
 
-modalViewFull.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const currentImg = modalImageContainer.querySelector('img');
-    if (currentImg && currentImg.src) {
-        lightboxImage.src = currentImg.src;
-        lightboxModal.classList.add('active');
-        document.body.classList.add('lightbox-open');
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        if (lightboxModal.classList.contains('active')) closeLightbox();
+        else if (modal.classList.contains('active')) closeProjectModal();
     }
 });
 
-lightboxClose.addEventListener('click', () => {
-    lightboxModal.classList.remove('active');
-    document.body.classList.remove('lightbox-open');
+burger.addEventListener('click', () => {
+    const expanded = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!expanded));
+    burger.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    navLinks.classList.toggle('active', !expanded);
+    burger.classList.toggle('open', !expanded);
+});
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open navigation');
+}));
+
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', event => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
 });
 
-lightboxOverlay.addEventListener('click', () => {
-    lightboxModal.classList.remove('active');
-    document.body.classList.remove('lightbox-open');
-});
+async function loadProjects() {
+    try {
+        const response = await fetch('assets/proyects.json');
+        if (!response.ok) throw new Error('Unable to load project data');
+        projects = await response.json();
+        if (!Array.isArray(projects)) throw new Error('Project data must be an array');
+        renderProjects(projects);
+    } catch (error) {
+        console.error('Project loading failed:', error);
+        featuredGrid.textContent = 'Projects are temporarily unavailable.';
+        projectsGrid.textContent = 'Projects are temporarily unavailable.';
+    }
+}
 
-// Initialize
-window.addEventListener('DOMContentLoaded', () => {
-    loadProjects();
-    setTimeout(typeEffect, 1000);
-});
+window.addEventListener('DOMContentLoaded', loadProjects);

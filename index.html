@@ -5,7 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.png">
-    <title>MarcMeRu | Computer Science Student</title>
+    <meta name="description" content="Marc Medina Ruiz — Computer Engineering student and software developer interested in cybersecurity, software engineering and systems development.">
+    <meta property="og:title" content="Marc Medina Ruiz | Software Developer">
+    <meta property="og:description" content="Selected software, cybersecurity and systems projects by Marc Medina Ruiz.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marcmeru.dev/">
+    <title>Marc Medina Ruiz | Software Developer</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
         rel="stylesheet">
@@ -18,88 +23,87 @@
     <header>
         <nav>
             <div class="logo">MarcMeRu</div>
-            <ul class="nav-links">
-                <li><a href="#start">Start</a></li>
-                <li><a href="#about">About me</a></li>
-                <li><a href="#projects">My Projects</a></li>
-                <li><a href="#tech-stack">Tech Stack</a></li>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="#start">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#tech-stack">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="burger">
+            <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
                 <div class="line1"></div>
                 <div class="line2"></div>
                 <div class="line3"></div>
-            </div>
+            </button>
         </nav>
     </header>
 
     <section id="start" class="hero">
-        <div class="hero-content">
-            <h1 data-aos>Hi, I'm <span class="highlight">MarcMeRu</span></h1>
-            <p class="typing-text" data-aos>Computer Science Student</p>
-            <div class="cta-buttons" data-aos>
-                <a href="#projects" class="btn-primary">Explore Projects</a>
-                <a href="#contact" class="btn-secondary">Let's Talk</a>
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <p class="eyebrow" data-aos>SOFTWARE DEVELOPER · COMPUTER ENGINEERING STUDENT</p>
+                <h1 data-aos>I build software that <span class="highlight">solves real problems.</span></h1>
+                <p class="hero-description" data-aos>I'm Marc Medina Ruiz. I enjoy building practical software, exploring how systems work under the hood and tackling challenges across application development, cybersecurity and infrastructure.</p>
+                <div class="cta-buttons" data-aos>
+                    <a href="#projects" class="btn-primary">Explore projects <span aria-hidden="true">↗</span></a>
+                    <a href="#contact" class="btn-secondary">Get in touch</a>
+                </div>
+                <div class="hero-meta" data-aos><span>LEÓN, SPAIN</span><span>·</span><span>OPEN TO INTERESTING PROJECTS</span></div>
+            </div>
+            <div class="hero-aside" aria-hidden="true">
+                <span class="hero-index">PORTFOLIO / 2026</span>
+                <div class="hero-mark">M<span>.</span></div>
+                <span class="hero-caption">DESIGN · ENGINEERING · BUILD</span>
             </div>
         </div>
     </section>
 
     <section id="about" class="about">
         <div class="container">
-            <h2 data-aos>About Me</h2>
+            <p class="eyebrow section-kicker">01 / BACKGROUND</p>
+            <h2 data-aos>About me</h2>
             <div class="about-content" data-aos>
                 <div class="about-text">
-                    <p>Computer Science student passionate about computer science. I try to bring ideas to life using modern technologies that can help people in their daily lives, just for fun or becouse they are a cool challenge.</p>
-                    <p>I'm focused on creating user experiences, robust architectures, and highly maintainable code. Always looking for new technological challenges to expand my limits.</p>
+                    <p>I'm a Computer Engineering student focused on building practical software and understanding how systems work under the hood.</p>
+                    <p>I enjoy working across different layers of software engineering, from application development and backend architecture to cybersecurity, automation and system analysis. Through personal projects and academic collaborations, I've gained hands-on experience designing, developing and maintaining software solutions.</p>
                 </div>
+                <aside class="education">
+                    <span class="eyebrow">EDUCATION</span>
+                    <p><strong>Computer Engineering</strong><br>Universidad de León</p>
+                    <p><strong>Exchange Studies</strong><br>Central Connecticut State University</p>
+                </aside>
             </div>
         </div>
     </section>
 
     <section id="projects" class="projects">
         <div class="container">
-            <h2 data-aos>My Projects</h2>
-
-            <div class="projects-container">
-                <div class="category-filter" data-aos>
-                </div>
-
-                <div class="projects-grid">
-                </div>
+            <p class="eyebrow section-kicker">02 / SELECTED WORK</p>
+            <h2 data-aos>Projects</h2>
+            <div class="project-tabs" role="tablist" aria-label="Project collections">
+                <button class="project-tab active" id="featured-tab" type="button" role="tab" aria-selected="true" aria-controls="featured-panel">Featured</button>
+                <button class="project-tab" id="all-tab" type="button" role="tab" aria-selected="false" aria-controls="all-panel">All projects</button>
+            </div>
+            <div class="project-panel active" id="featured-panel" role="tabpanel" aria-labelledby="featured-tab">
+                <p class="panel-intro">A selection of projects that best represents the way I like to build and solve problems.</p>
+                <div class="featured-grid"></div>
+            </div>
+            <div class="project-panel" id="all-panel" role="tabpanel" aria-labelledby="all-tab" hidden>
+                <p class="panel-intro">A collection of personal, academic and experimental projects.</p>
+                <div class="category-filter" aria-label="Filter projects by category"></div>
+                <div class="projects-grid"></div>
             </div>
         </div>
     </section>
     <section id="tech-stack" class="tech-stack">
         <div class="container">
-            <h2 data-aos>Tech Stack</h2>
+            <p class="eyebrow section-kicker">03 / TOOLKIT</p>
+            <h2 data-aos>Technical skills</h2>
             <div class="skills-grid">
-                <div class="skill-card" data-aos>
-                    <h3>Mobile Development</h3>
-                    <ul>
-                        <li>Jetpack Compose & Kotlin</li>
-                        <li>Android Architecture Components</li>
-                        <li>Dependency Injection (Hilt/Koin)</li>
-                        <li>Coroutines & Flow</li>
-                    </ul>
-                </div>
-                <div class="skill-card" data-aos>
-                    <h3>Backend & Data</h3>
-                    <ul>
-                        <li>Python (FastAPI / Flask)</li>
-                        <li>SQL & NoSQL (MongoDB, SQLite)</li>
-                        <li>RESTful API Design</li>
-                        <li>Authentication & Security</li>
-                    </ul>
-                </div>
-                <div class="skill-card" data-aos>
-                    <h3>Infrastructure</h3>
-                    <ul>
-                        <li>Docker & Containerization</li>
-                        <li>Linux System Administration</li>
-                        <li>CI/CD Workflows</li>
-                        <li>Networking Essentials</li>
-                    </ul>
-                </div>
+                <div class="skill-card" data-aos><h3>Languages</h3><ul><li>Java</li><li>C#</li><li>Python</li><li>JavaScript & TypeScript</li><li>C / C++</li><li>Kotlin & SQL</li></ul></div>
+                <div class="skill-card" data-aos><h3>Backend & data</h3><ul><li>ASP.NET Core</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Firebase</li><li>REST API design</li></ul></div>
+                <div class="skill-card" data-aos><h3>Systems & security</h3><ul><li>Linux</li><li>Docker</li><li>GitHub Actions</li><li>Syft & Grype</li><li>Ghidra</li><li>Networking</li></ul></div>
+                <div class="skill-card" data-aos><h3>Application development</h3><ul><li>Android & Jetpack Compose</li><li>React</li><li>Godot</li><li>Unity</li><li>HTML Canvas</li><li>Git & GitHub</li></ul></div>
             </div>
         </div>
     </section>
@@ -110,15 +114,15 @@
             <div class="contact-container" data-aos>
                 <p>Have a project in mind or just want to say hi? My inbox is always open.</p>
                 <div class="contact-links">
-                    <a href="https://github.com/marcmeru11" target="_blank" class="contact-btn">
+                    <a href="https://github.com/marcmeru11" target="_blank" rel="noopener noreferrer" class="contact-btn">
                         <ion-icon name="logo-github"></ion-icon>
                         GitHub
                     </a>
-                    <a href="https://es.linkedin.com/in/marc-medina-ruiz-30b5472aa" target="_blank" class="contact-btn">
+                    <a href="https://es.linkedin.com/in/marc-medina-ruiz-30b5472aa" target="_blank" rel="noopener noreferrer" class="contact-btn">
                         <ion-icon name="logo-linkedin"></ion-icon>
                         LinkedIn
                     </a>
-                    <a href="https://www.nexusmods.com/profile/marcmeru11" target="_blank" class="contact-btn">
+                    <a href="https://www.nexusmods.com/profile/marcmeru11" target="_blank" rel="noopener noreferrer" class="contact-btn">
                         <ion-icon name="game-controller-outline"></ion-icon>
                         Nexus Mods
                     </a>
@@ -129,7 +133,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 MarcMeRu. Passion based code.</p>
+            <p>&copy; 2026 Marc Medina Ruiz. Built with curiosity and code.</p>
         </div>
     </footer>
 
