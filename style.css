@@ -220,7 +220,7 @@ h2 {
 
 /* About Section */
 .about {
-  background: var(--bg);
+  background: transparent;
 }
 
 .about-content {
