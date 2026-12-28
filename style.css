@@ -1062,9 +1062,9 @@ h2 {
 }
 .featured-grid { justify-content: flex-start; }
 .project-card {
-  flex: 1 1 18rem;
-  width: min(100%, 24rem);
-  max-width: 24rem;
+  flex: 0 1 17rem;
+  width: 17rem;
+  max-width: 17rem;
   min-width: 0;
   height: auto;
   border-radius: var(--radius-card);
@@ -1167,11 +1167,15 @@ h2 {
 }
 @media (max-width: 600px) {
   .hero { padding-block: 7rem 3.5rem; }
+  .project-card {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 100%;
+  }
   .hero-name { letter-spacing: -.055em !important; }
   .cta-buttons { gap: .55rem; }
   .cta-buttons a { padding: .65rem .9rem; }
   .featured-grid { justify-content: center; }
-  .project-card { flex-basis: 100%; }
   .category-filter { justify-content: flex-start; }
   .project-tabs { justify-content: flex-start; }
   .project-info { padding: 1rem; }
