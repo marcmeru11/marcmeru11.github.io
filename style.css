@@ -1076,7 +1076,7 @@ h2 {
 .project-card:hover {
   border-color: var(--accent-red);
   border-width: 1px;
-  transform: translateY(-2px);
+  transform: none;
 }
 .project-card:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 3px; }
 .project-card[hidden] { display: none; }
@@ -1087,7 +1087,7 @@ h2 {
   background: #111;
 }
 .project-image img { filter: none; }
-.project-card:hover .project-image img { filter: none; transform: scale(1.025); }
+.project-card:hover .project-image img { filter: none; transform: none; }
 .image-overlay { background: linear-gradient(180deg, transparent 65%, rgba(0,0,0,.25)); }
 .project-info {
   padding: var(--space-card);
@@ -1183,3 +1183,6 @@ h2 {
 }
 
 #modal-view-full:not([hidden]) { display: flex; }
+
+/* Respect the native hidden state: display declarations must not reveal empty badges. */
+.download-badge[hidden] { display: none !important; }
