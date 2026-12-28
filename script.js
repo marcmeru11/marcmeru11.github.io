@@ -82,9 +82,10 @@ function createProjectCard(project, featured = false) {
     info.className = 'project-info';
     const title = document.createElement('h3');
     title.textContent = project.title;
-    const meta = document.createElement('div');
-    meta.className = 'project-meta-row';
+    let meta = null;
     if (project.downloads) {
+        meta = document.createElement('div');
+        meta.className = 'project-meta-row';
         const downloads = document.createElement('span');
         downloads.className = 'card-downloads';
         downloads.textContent = '↓ ' + project.downloads + ' downloads';
@@ -99,7 +100,8 @@ function createProjectCard(project, featured = false) {
         tag.textContent = technology;
         tags.append(tag);
     });
-    info.append(title, meta, description, tags);
+    if (meta) info.append(title, meta, description, tags);
+    else info.append(title, description, tags);
     card.append(image, info);
     if (featured) card.classList.add('featured-card');
     card.addEventListener('click', () => openProjectModal(project));
