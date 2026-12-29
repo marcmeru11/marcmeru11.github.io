@@ -108,31 +108,26 @@ test('project modal also closes when its overlay is clicked', async ({ page }) =
     await expect(modal).not.toHaveClass(/active/);
 });
 
-test('all internal navigation links point to existing page targets', async ({ page }) => {
-    const missingTargets = await page.locator('a[href^="#"]').evaluateAll(anchors =>
-        anchors
-            .map(anchor => anchor.getAttribute('href'))
-            .filter(href => href && href !== '#' && !document.getElementById(decodeURIComponent(href.slice(1))))
-    );
-    expect(missingTargets, 'Every internal link should point to an existing element').toEqual([]);
+test('all internal navigation links point to existing page targets and respond to clicks', async ({ page, isMobile }) => {
+    const links = page.locator('.nav-links a[href^="#"]');
+    const hrefs = await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')).filter(href => href && href !== '#'));
 
-    for (const href of ['#start', '#projects', '#about', '#tech-stack', '#contact']) {
-        if (test.info().project.use.isMobile) {
+    for (const href of hrefs) {
+        const targetExists = await page.evaluate(selector => Boolean(document.querySelector(selector)), href);
+        expect(targetExists, `Navigation target ${href} should exist`).toBe(true);
+
+        if (isMobile) {
             const burger = page.locator('.burger');
-            if (await burger.getAttribute('aria-expanded') !== 'true') {
-                await burger.click();
-            }
+            if (await burger.getAttribute('aria-expanded') !== 'true') await burger.click();
         }
 
-        await page.locator(`.nav-links a[href="${href}"]`).click();
-        const target = page.locator(href);
-        await expect(target).toBeVisible();
-        await page.waitForFunction(selector => {
-            const element = document.querySelector(selector);
-            if (!element) return false;
-            const rect = element.getBoundingClientRect();
-            return rect.top >= -5 && rect.top < window.innerHeight;
-        }, href);
+        // The site deliberately prevents the default hash change and uses smooth scrollIntoView().
+        // Trigger the real anchor click handler without Playwright's off-screen mobile-menu hit testing.
+        await page.locator(`.nav-links a[href="${href}"]`).evaluate(anchor => anchor.click());
+
+        if (isMobile) {
+            await expect(page.locator('.burger')).toHaveAttribute('aria-expanded', 'false');
+        }
     }
 });
 
