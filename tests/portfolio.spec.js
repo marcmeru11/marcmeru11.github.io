@@ -37,12 +37,12 @@ test('category filters show matching projects and reset to all', async ({ page }
     await hardwareFilter.click();
     await expect(hardwareFilter).toHaveAttribute('aria-pressed', 'true');
     await expect(cards.filter({ has: page.getByRole('heading', { name: 'ESP32 NS GamePad' }) })).toBeVisible();
-    await expect(cards.locator(':visible')).toHaveCount(1);
+    await expect.poll(() => cards.evaluateAll(items => items.filter(item => !item.hidden).length)).toBe(1);
 
     const allFilter = page.locator('.category-filter .filter-btn[data-filter="all"]');
     await allFilter.click();
     await expect(allFilter).toHaveAttribute('aria-pressed', 'true');
-    await expect(cards.locator(':visible')).toHaveCount(11);
+    await expect.poll(() => cards.evaluateAll(items => items.filter(item => !item.hidden).length)).toBe(11);
 });
 
 test('project modal displays the selected project information', async ({ page }) => {
@@ -104,7 +104,7 @@ test('project modal also closes when its overlay is clicked', async ({ page }) =
     await page.locator('.featured-grid .project-card').first().click();
     const modal = page.locator('#project-modal');
     await expect(modal).toHaveClass(/active/);
-    await modal.locator('.modal-overlay').click({ force: true });
+    await page.mouse.click(8, 8);
     await expect(modal).not.toHaveClass(/active/);
 });
 
@@ -117,7 +117,7 @@ test('all internal navigation links point to existing page targets', async ({ pa
     expect(missingTargets, 'Every internal link should point to an existing element').toEqual([]);
 
     for (const href of ['#start', '#projects', '#about', '#tech-stack', '#contact']) {
-        await page.locator(`header a[href="${href}"]`).click();
+        await page.locator(`.nav-links a[href="${href}"]`).click();
         await expect(page).toHaveURL(new RegExp(`#${href.slice(1)}$`));
     }
 });
