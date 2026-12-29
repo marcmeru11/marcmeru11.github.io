@@ -1,4 +1,4 @@
-name: Code quality
+name: Code quality and deployment
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   quality:
-    name: HTML, CSS, JavaScript and project data
+    name: Lint, data, assets and browser tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -25,5 +25,36 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run quality checks
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run all quality checks
         run: npm run check
+
+  deploy:
+    name: Deploy GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: quality
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
