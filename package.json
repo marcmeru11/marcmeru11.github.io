@@ -2,6 +2,7 @@
   "name": "marcmeru-portfolio",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "description": "Quality checks for the MarcMeRu portfolio",
   "scripts": {
     "lint": "npm run lint:js && npm run lint:html && npm run lint:css",
