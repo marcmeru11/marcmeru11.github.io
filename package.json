@@ -10,15 +10,19 @@
     "lint:html": "html-validate index.html",
     "lint:css": "stylelint style.css",
     "validate:data": "ajv validate -s schemas/project.schema.json -d assets/proyects.json --spec=draft2020 -c ajv-formats",
-    "check": "npm run lint && npm run validate:data"
+    "validate:assets": "node scripts/validate-assets.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run validate:data && npm run validate:assets && npm run test:e2e"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",
+    "@playwright/test": "1.57.0",
     "ajv-cli": "5.0.0",
     "ajv-formats": "3.0.1",
     "eslint": "9.39.1",
     "globals": "16.5.0",
     "html-validate": "10.5.0",
+    "http-server": "14.1.1",
     "stylelint": "16.26.1",
     "stylelint-config-standard": "39.0.1"
   }
