@@ -16,7 +16,8 @@
         "downloads": "20+",
         "image": "assets/img/formulane.png",
         "highlighted": true,
-        "featuredOrder": 4
+        "featuredOrder": 4,
+        "downloadsLabel": "users"
     },
     {
         "id": 2,
@@ -35,7 +36,8 @@
         "icon": "game-controller-outline",
         "downloads": "1400+",
         "image": "assets/img/easyMod.webp",
-        "highlighted": false
+        "highlighted": false,
+        "downloadsLabel": "downloads"
     },
     {
         "id": 3,
@@ -55,7 +57,8 @@
         "downloads": "1800+",
         "image": "assets/img/eggFlealia.webp",
         "highlighted": true,
-        "featuredOrder": 2
+        "featuredOrder": 2,
+        "downloadsLabel": "downloads"
     },
     {
         "id": 4,
@@ -213,5 +216,4 @@
         "highlighted": true,
         "featuredOrder": 0
     }
-
 ]
