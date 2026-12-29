@@ -35,10 +35,11 @@
         "github": "https://github.com/marcmeru11/HKSEasyMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/588",
         "icon": "game-controller-outline",
-        "downloads": "1400+",
+        "downloads": 1397,
         "image": "assets/img/easyMod.webp",
         "highlighted": false,
-        "downloadsLabel": "downloads"
+        "downloadsLabel": "downloads",
+        "downloadsUpdatedAt": "2026-12-29T11:47:58Z"
     },
     {
         "id": 3,
@@ -55,11 +56,12 @@
         "github": "https://github.com/marcmeru11/HKSEnhancedEggOfFlealiaMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/628",
         "icon": "game-controller-outline",
-        "downloads": "1800+",
+        "downloads": 1838,
         "image": "assets/img/eggFlealia.webp",
         "highlighted": true,
         "featuredOrder": 2,
-        "downloadsLabel": "downloads"
+        "downloadsLabel": "downloads",
+        "downloadsUpdatedAt": "2026-12-29T11:47:58Z"
     },
     {
         "id": 4,
