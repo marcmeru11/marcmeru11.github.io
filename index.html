@@ -41,10 +41,10 @@
     <section id="start" class="hero">
         <div class="container hero-layout">
             <div class="hero-content">
-                <p class="eyebrow">SOFTWARE DEVELOPER · COMPUTER ENGINEERING STUDENT</p>
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SOFTWARE DEVELOPER <span aria-hidden="true">/</span> COMPUTER ENGINEERING STUDENT</p>
                 <h1 class="hero-name">MarcMeRu<span aria-hidden="true">.</span></h1>
-                <p class="hero-role">Computer Engineering · Software Development</p>
-                <p class="hero-description">I build practical software, explore cybersecurity and enjoy understanding how systems work under the hood.</p>
+                <p class="hero-role">Building software, exploring systems, solving problems.</p>
+                <p class="hero-description">I develop software across application engineering, cybersecurity and systems development, with a focus on practical solutions and understanding how things work under the hood.</p>
                 <div class="cta-buttons">
                     <a href="#projects" class="btn-primary">View projects <span aria-hidden="true">↗</span></a>
                     <a href="#contact" class="btn-secondary">Get in touch</a>
@@ -80,11 +80,11 @@
                 <button class="project-tab" id="all-tab" type="button" role="tab" aria-selected="false" aria-controls="all-panel">All projects</button>
             </div>
             <div class="project-panel active" id="featured-panel" role="tabpanel" aria-labelledby="featured-tab">
-                <p class="panel-intro">A selection of projects that best represents the way I like to build and solve problems.</p>
+                <p class="panel-intro">A selection of projects that showcase how I approach engineering challenges, from security tooling to software products.</p>
                 <div class="featured-grid"></div>
             </div>
             <div class="project-panel" id="all-panel" role="tabpanel" aria-labelledby="all-tab" hidden>
-                <p class="panel-intro">A collection of personal, academic and experimental projects.</p>
+                <p class="panel-intro">Personal builds, academic collaborations and experiments — collected in one place.</p>
                 <div class="category-filter" aria-label="Filter projects by category"></div>
                 <div class="projects-grid"></div>
             </div>
@@ -132,7 +132,7 @@
         </div>
     </footer>
 
-    <div id="project-modal" class="modal">
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal-overlay"></div>
         <div class="modal-container">
             <button class="modal-close" aria-label="Close modal">
@@ -149,7 +149,7 @@
                 </div>
                 <div class="modal-details-side">
                     <div class="modal-details-inner">
-                        <div class="modal-header">
+                        <div class="modal-header"><p id="modal-category" class="modal-category"></p>
                             <h2 id="modal-title">Project Title</h2>
                             <div id="modal-downloads" class="download-badge"></div>
                         </div>
@@ -179,7 +179,7 @@
         </div>
     </div>
 
-    <div id="lightbox-modal" class="modal lightbox">
+    <div id="lightbox-modal" class="modal lightbox" role="dialog" aria-modal="true" aria-label="Project image" aria-hidden="true">
         <div class="modal-overlay"></div>
         <div class="modal-container lightbox-container">
             <button class="modal-close lightbox-close" aria-label="Close lightbox">
