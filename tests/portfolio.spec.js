@@ -117,8 +117,22 @@ test('all internal navigation links point to existing page targets', async ({ pa
     expect(missingTargets, 'Every internal link should point to an existing element').toEqual([]);
 
     for (const href of ['#start', '#projects', '#about', '#tech-stack', '#contact']) {
+        if (test.info().project.use.isMobile) {
+            const burger = page.locator('.burger');
+            if (await burger.getAttribute('aria-expanded') !== 'true') {
+                await burger.click();
+            }
+        }
+
         await page.locator(`.nav-links a[href="${href}"]`).click();
-        await expect(page).toHaveURL(new RegExp(`#${href.slice(1)}$`));
+        const target = page.locator(href);
+        await expect(target).toBeVisible();
+        await page.waitForFunction(selector => {
+            const element = document.querySelector(selector);
+            if (!element) return false;
+            const rect = element.getBoundingClientRect();
+            return rect.top >= -5 && rect.top < window.innerHeight;
+        }, href);
     }
 });
 
