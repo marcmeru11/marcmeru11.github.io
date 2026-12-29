@@ -1251,3 +1251,9 @@ h2 {
 
 /* Respect the native hidden state: display declarations must not reveal empty badges. */
 .download-badge[hidden] { display: none !important; }
+
+
+/* Keep optional project links hidden even when button styles set display:flex. */
+.modal-actions > [hidden] {
+  display: none !important;
+}

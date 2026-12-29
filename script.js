@@ -186,7 +186,9 @@ function openProjectModal(project) {
     modalGithub.hidden = !github;
     modalLink.hidden = !link;
     if (github) modalGithub.href = github;
+    else modalGithub.removeAttribute('href');
     if (link) modalLink.href = link;
+    else modalLink.removeAttribute('href');
 
     const hasDownloads = Boolean(project.downloads);
     modalDownloads.hidden = !hasDownloads;
