@@ -31,9 +31,9 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button class="burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+                <span class="line1"></span>
+                <span class="line2"></span>
+                <span class="line3"></span>
             </button>
         </nav>
     </header>
@@ -41,7 +41,7 @@
     <section id="start" class="hero">
         <div class="container hero-layout">
             <div class="hero-content">
-                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SOFTWARE DEVELOPER <span aria-hidden="true">/</span> COMPUTER ENGINEERING STUDENT</p>
+                <p class="eyebrow"><span class="status-dot"></span> SOFTWARE DEVELOPER <span aria-hidden="true">/</span> COMPUTER ENGINEERING STUDENT</p>
                 <h1 class="hero-name">MarcMeRu<span aria-hidden="true">.</span></h1>
                 <p class="hero-role">Building software, exploring systems, solving problems.</p>
                 <p class="hero-description">I develop software across application engineering, cybersecurity and systems development, with a focus on practical solutions and understanding how things work under the hood.</p>
@@ -85,7 +85,7 @@
             </div>
             <div class="project-panel" id="all-panel" role="tabpanel" aria-labelledby="all-tab" hidden>
                 <p class="panel-intro">Personal builds, academic collaborations and experiments — collected in one place.</p>
-                <div class="category-filter" aria-label="Filter projects by category"></div>
+                <div class="category-filter" role="group" aria-label="Filter projects by category"></div>
                 <div class="projects-grid"></div>
             </div>
         </div>
@@ -95,10 +95,10 @@
             <p class="eyebrow section-kicker">03 / TOOLKIT</p>
             <h2 data-aos>Technical skills</h2>
             <div class="skills-grid">
-                <div class="skill-card" data-aos><h3>Languages</h3><ul><li>Java</li><li>C#</li><li>Python</li><li>JavaScript & TypeScript</li><li>C / C++</li><li>Kotlin & SQL</li></ul></div>
+                <div class="skill-card" data-aos><h3>Languages</h3><ul><li>Java</li><li>C#</li><li>Python</li><li>JavaScript &amp; TypeScript</li><li>C / C++</li><li>Kotlin &amp; SQL</li></ul></div>
                 <div class="skill-card" data-aos><h3>Backend & data</h3><ul><li>ASP.NET Core</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Firebase</li><li>REST API design</li></ul></div>
-                <div class="skill-card" data-aos><h3>Systems & security</h3><ul><li>Linux</li><li>Docker</li><li>GitHub Actions</li><li>Syft & Grype</li><li>Ghidra</li><li>Networking</li></ul></div>
-                <div class="skill-card" data-aos><h3>Application development</h3><ul><li>Android & Jetpack Compose</li><li>React</li><li>Godot</li><li>Unity</li><li>HTML Canvas</li><li>Git & GitHub</li></ul></div>
+                <div class="skill-card" data-aos><h3>Systems & security</h3><ul><li>Linux</li><li>Docker</li><li>GitHub Actions</li><li>Syft &amp; Grype</li><li>Ghidra</li><li>Networking</li></ul></div>
+                <div class="skill-card" data-aos><h3>Application development</h3><ul><li>Android & Jetpack Compose</li><li>React</li><li>Godot</li><li>Unity</li><li>HTML Canvas</li><li>Git &amp; GitHub</li></ul></div>
             </div>
         </div>
     </section>
@@ -135,7 +135,7 @@
     <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal-overlay"></div>
         <div class="modal-container">
-            <button class="modal-close" aria-label="Close modal">
+            <button class="modal-close" type="button" aria-label="Close modal">
                 <ion-icon name="close-outline"></ion-icon>
             </button>
             <div class="modal-content split-layout">
@@ -143,7 +143,7 @@
                     <div id="modal-image-container" class="modal-image-fill">
                         <ion-icon name="folder-open-outline" id="modal-project-icon"></ion-icon>
                     </div>
-                    <button id="modal-view-full" class="view-full-btn" aria-label="View full image" title="View full image">
+                    <button id="modal-view-full" type="button" class="view-full-btn" aria-label="View full image" title="View full image">
                         <ion-icon name="expand-outline"></ion-icon>
                     </button>
                 </div>
@@ -182,11 +182,11 @@
     <div id="lightbox-modal" class="modal lightbox" role="dialog" aria-modal="true" aria-label="Project image" aria-hidden="true">
         <div class="modal-overlay"></div>
         <div class="modal-container lightbox-container">
-            <button class="modal-close lightbox-close" aria-label="Close lightbox">
+            <button class="modal-close lightbox-close" type="button" aria-label="Close lightbox">
                 <ion-icon name="close-outline"></ion-icon>
             </button>
             <div class="lightbox-content">
-                <img id="lightbox-image" src="" alt="Full image">
+                <img id="lightbox-image" alt="Full image">
             </div>
         </div>
     </div>
