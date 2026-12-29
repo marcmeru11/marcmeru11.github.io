@@ -9,9 +9,13 @@ test('projects render and local images load', async ({ page }) => {
     const cards = page.locator('.projects-grid .project-card');
     await expect(cards).toHaveCount(11);
 
-    const brokenImages = await page.locator('.projects-grid img').evaluateAll(images =>
-        images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.src)
-    );
+    const brokenImages = await page.locator('.projects-grid img').evaluateAll(async images => {
+        await Promise.all(images.map(image => {
+            image.loading = 'eager';
+            return image.decode().catch(() => null);
+        }));
+        return images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.src);
+    });
     expect(brokenImages, 'Project images should load').toEqual([]);
 });
 
