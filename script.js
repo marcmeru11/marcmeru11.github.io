@@ -88,7 +88,7 @@ function createProjectCard(project, featured = false) {
         meta.className = 'project-meta-row';
         const downloads = document.createElement('span');
         downloads.className = 'card-downloads';
-        downloads.textContent = '↓ ' + project.downloads + ' downloads';
+        downloads.textContent = '↓ ' + project.downloads + ' ' + (project.downloadsLabel || 'downloads');
         meta.append(downloads);
     }
     const description = document.createElement('p');
@@ -192,7 +192,7 @@ function openProjectModal(project) {
     modalDownloads.hidden = !hasDownloads;
     if (hasDownloads) {
         modalDownloads.style.removeProperty('display');
-        modalDownloads.textContent = '↓ ' + project.downloads + ' downloads';
+        modalDownloads.textContent = '↓ ' + project.downloads + ' ' + (project.downloadsLabel || 'downloads');
     } else {
         modalDownloads.textContent = '';
         modalDownloads.style.setProperty('display', 'none', 'important');
