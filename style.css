@@ -8,8 +8,9 @@
 
 :root {
   color-scheme: dark;
+
   --bg: #090909;
-  --panel: #111111;
+  --panel: #111;
   --panel-raised: #171717;
   --text: #f4f4f2;
   --muted: #a1a19d;
@@ -258,7 +259,7 @@ nav {
 .btn-primary {
   border-color: var(--accent-red);
   background: var(--accent-red);
-  color: #ffffff;
+  color: #fff;
 }
 
 .btn-primary:hover {
@@ -267,7 +268,7 @@ nav {
 }
 
 .btn-secondary {
-  border-color: #444444;
+  border-color: #444;
   background: transparent;
   color: var(--text);
 }
@@ -517,7 +518,7 @@ h2 {
 }
 
 .project-card-arrow {
-  color: #777777;
+  color: #777;
   font-size: 1.1rem;
   line-height: 1.2;
   transition: color 0.2s ease, transform 0.2s ease;
@@ -689,7 +690,7 @@ footer {
   transform: translateY(20px);
   border: 1px solid #343434;
   border-radius: 0.8rem;
-  background: #111111;
+  background: #111;
   box-shadow: 0 24px 90px rgb(0 0 0 / 45%);
   transition: transform 0.4s ease;
 }
