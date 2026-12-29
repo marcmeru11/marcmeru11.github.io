@@ -1,0 +1,14 @@
+{
+  "providers": {
+    "nexus_mods": {
+      "enabled": true,
+      "hosts": ["nexusmods.com", "www.nexusmods.com"],
+      "metric_label": "downloads"
+    },
+    "chrome_web_store": {
+      "enabled": true,
+      "hosts": ["chromewebstore.google.com"],
+      "metric_label": "users"
+    }
+  }
+}
