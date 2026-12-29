@@ -12,6 +12,7 @@ const allPanel = document.querySelector('#all-panel');
 
 const modal = document.getElementById('project-modal');
 const modalTitle = document.getElementById('modal-title');
+const modalCategory = document.getElementById('modal-category');
 const modalDesc = document.getElementById('modal-description');
 const modalTags = document.getElementById('modal-tags');
 const modalGithub = document.getElementById('modal-github');
@@ -80,8 +81,18 @@ function createProjectCard(project, featured = false) {
 
     const info = document.createElement('div');
     info.className = 'project-info';
+    const category = document.createElement('p');
+    category.className = 'project-category';
+    category.textContent = (project.category || 'PROJECT').split(' ').slice(0, 2).map(item => item.replace(/_/g, ' ')).join(' / ');
     const title = document.createElement('h3');
     title.textContent = project.title;
+    const heading = document.createElement('div');
+    heading.className = 'project-card-heading';
+    const arrow = document.createElement('span');
+    arrow.className = 'project-card-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    heading.append(title, arrow);
     let meta = null;
     if (project.downloads) {
         meta = document.createElement('div');
@@ -100,8 +111,8 @@ function createProjectCard(project, featured = false) {
         tag.textContent = technology;
         tags.append(tag);
     });
-    if (meta) info.append(title, meta, description, tags);
-    else info.append(title, description, tags);
+    if (meta) info.append(category, heading, meta, description, tags);
+    else info.append(category, heading, description, tags);
     card.append(image, info);
     if (featured) card.classList.add('featured-card');
     card.addEventListener('click', () => openProjectModal(project));
@@ -173,6 +184,7 @@ categoryFilter.addEventListener('click', event => {
 function openProjectModal(project) {
     lastFocusedElement = document.activeElement;
     modalTitle.textContent = project.title;
+    modalCategory.textContent = (project.category || 'PROJECT').split(' ').map(item => item.replace(/_/g, ' ')).join(' / ');
     modalDesc.textContent = project.fullDesc || project.desc || '';
     modalTags.replaceChildren();
     (project.tech || []).forEach(technology => {
@@ -215,12 +227,14 @@ function openProjectModal(project) {
     }
 
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
     modalClose.focus();
 }
 
 function closeProjectModal() {
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
     if (lastFocusedElement) lastFocusedElement.focus();
 }
@@ -232,11 +246,13 @@ modalViewFull.addEventListener('click', () => {
     if (!image) return;
     lightboxImage.src = image.src;
     lightboxModal.classList.add('active');
+    lightboxModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
     lightboxClose.focus();
 });
 function closeLightbox() {
     lightboxModal.classList.remove('active');
+    lightboxModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lightbox-open');
 }
 lightboxClose.addEventListener('click', closeLightbox);
