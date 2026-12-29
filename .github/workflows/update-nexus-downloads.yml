@@ -1,4 +1,4 @@
-name: Update Nexus Mods download counts
+name: Update project metrics
 
 on:
   schedule:
@@ -9,11 +9,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: nexus-download-counts
+  group: project-metrics
   cancel-in-progress: false
 
 jobs:
-  update-download-counts:
+  update-project-metrics:
     runs-on: ubuntu-latest
     steps:
       - name: Check out portfolio
@@ -24,17 +24,17 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Refresh Nexus Mods counters
-        run: python scripts/update_nexus_downloads.py
+      - name: Refresh project metrics
+        run: python scripts/update_downloads.py
 
-      - name: Commit updated counters
+      - name: Commit updated metrics
         run: |
           if git diff --quiet -- assets/proyects.json; then
-            echo "Download counts have not changed."
+            echo "Project metrics have not changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/proyects.json
-          git commit -m "chore: update Nexus Mods download counts"
+          git commit -m "chore: update project metrics"
           git push
