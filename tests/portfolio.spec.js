@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('projects render and local images load', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.featured-grid .project-card').first()).toBeVisible();
-    await expect(page.locator('.projects-grid .project-card')).toHaveCount(0);
+    await expect(page.locator('.projects-grid .project-card')).toHaveCount(11);
 
     await page.getByRole('tab', { name: 'All projects' }).click();
     const cards = page.locator('.projects-grid .project-card');
