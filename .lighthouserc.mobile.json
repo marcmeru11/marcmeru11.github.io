@@ -9,6 +9,13 @@
       "startServerReadyTimeout": 30000,
       "settings": {
         "formFactor": "mobile",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 2,
+          "disabled": false
+        },
         "throttlingMethod": "simulate"
       }
     },
