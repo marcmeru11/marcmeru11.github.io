@@ -5,12 +5,18 @@
         "category": "Chrome_Extension Web_Dev",
         "desc": "Chrome extension that gives you real time information about F1 races in real time.",
         "fullDesc": "Formulane is a chrome extension that gives you real time information about the races. It is a tool that helps you to be aware of what is happening in the race while working in another thing. Makes use of OpenF1 API to get the information.",
-        "tech": ["HTML", "CSS", "JavaScript"],
+        "tech": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
         "github": "https://github.com/marcmeru11/Formulane",
         "link": "https://chromewebstore.google.com/detail/bbakajdpnndfiikameiphgolljmiddjo",
         "icon": "logo-chrome",
         "downloads": "15+",
-        "image": "assets/img/formulane.png"
+        "image": "assets/img/formulane.png",
+        "highlighted": true,
+        "featuredOrder": 4
     },
     {
         "id": 2,
@@ -18,12 +24,18 @@
         "category": "Videogame_Mod",
         "desc": "A mod for made for \"Hollow Knight: Silksong\" that makes the game easier.",
         "fullDesc": "A mod for made for \"Hollow Knight: Silksong\" that makes the game easier. A lot of people stuggle when playing the game due to its difficulty, so I decided to make a mod that makes the game easier.",
-        "tech": ["C#", "BepInEx", "Harmony", "Unity"],
+        "tech": [
+            "C#",
+            "BepInEx",
+            "Harmony",
+            "Unity"
+        ],
         "github": "https://github.com/marcmeru11/HKSEasyMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/588",
         "icon": "game-controller-outline",
         "downloads": "1300+",
-        "image": "assets/img/easyMod.webp"
+        "image": "assets/img/easyMod.webp",
+        "highlighted": false
     },
     {
         "id": 3,
@@ -31,12 +43,19 @@
         "category": "Videogame_Mod",
         "desc": "A mod for made for \"Hollow Knight: Silksong\" that adjusts the balance of the 'Egg of Flealia'.",
         "fullDesc": "This mod improves the balance of the 'Egg of Flealia' by reducing the silk cost from 4 to 3 and removing the requirement of having full health to cast spells. Originally, this late-game tool was underutilized due to its strict restrictions; these changes allow for more strategic and frequent use without breaking the game's balance.",
-        "tech": ["C#", "BepInEx", "Harmony", "Unity"],
+        "tech": [
+            "C#",
+            "BepInEx",
+            "Harmony",
+            "Unity"
+        ],
         "github": "https://github.com/marcmeru11/HKSEnhancedEggOfFlealiaMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/628",
         "icon": "game-controller-outline",
         "downloads": "1700+",
-        "image": "assets/img/eggFlealia.webp"
+        "image": "assets/img/eggFlealia.webp",
+        "highlighted": true,
+        "featuredOrder": 2
     },
     {
         "id": 4,
@@ -44,11 +63,17 @@
         "category": "Hardware",
         "desc": "A gamepad for Nintendo Switch made with ESP32 and Arduino.",
         "fullDesc": "A gamepad for Nintendo Switch made with ESP32 and Arduino. It is a project that we made for an optional college project. The gamepad case was designed by a friend of mine and 3D printed.",
-        "tech": ["C", "C++", "Arduino", "ESP32"],
+        "tech": [
+            "C",
+            "C++",
+            "Arduino",
+            "ESP32"
+        ],
         "github": "https://github.com/marcmeru11/Mando-switch",
         "link": "",
         "icon": "game-controller-outline",
-        "image": "assets/img/Controller.jpg"
+        "image": "assets/img/Controller.jpg",
+        "highlighted": false
     },
     {
         "id": 5,
@@ -56,11 +81,15 @@
         "category": "Videogame",
         "desc": "A 2D platformer game made with Godot.",
         "fullDesc": "A 2D platformer game made with Godot. It is a project that I made for fun. It is a simple platformer game with basic mechanics.",
-        "tech": ["GDScript", "Godot"],
+        "tech": [
+            "GDScript",
+            "Godot"
+        ],
         "github": "https://github.com/marcmeru11/Flat-Former",
         "link": "",
         "icon": "game-controller-outline",
-        "image": "assets/img/Flat-former.png"
+        "image": "assets/img/Flat-former.png",
+        "highlighted": false
     },
     {
         "id": 6,
@@ -68,11 +97,16 @@
         "category": "Videogame",
         "desc": "A Bullet Hell game made with Godot with global leaderboard and skin system.",
         "fullDesc": "A Bullet Hell game made with Godot. It is a project that I made for fun. It is a simple bullet hell game with basic mechanics. Playable in the browser through the project link. The project has a global leaderboard and a skin system based on your highscore, which are stored in Talo game services. The game is currently in development. I plan to add more features in the future.",
-        "tech": ["GDScript", "Godot", "Talo Game Services"],
+        "tech": [
+            "GDScript",
+            "Godot",
+            "Talo Game Services"
+        ],
         "github": "https://github.com/marcmeru11/Bulledge",
         "link": "https://marcmeru.dev/Bulledge",
         "icon": "game-controller-outline",
-        "image": "assets/img/bulledge.png"
+        "image": "assets/img/bulledge.png",
+        "highlighted": false
     },
     {
         "id": 7,
@@ -80,11 +114,17 @@
         "category": "Web_Dev Videogame",
         "desc": "A web app to play Knucklebones with your friends.",
         "fullDesc": "A web app to play Knucklebones with your friends. Inspired by the game \"Cult of the Lamb\" Playable in the browser through the project link. The connection between players is made through Firebase Realtime Database.",
-        "tech": ["HTML", "CSS", "JavaScript", "Firebase"],
+        "tech": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Firebase"
+        ],
         "github": "https://github.com/marcmeru11/Knucklebones",
         "link": "https://marcmeru.dev/Knucklebones",
         "icon": "game-controller-outline",
-        "image": "assets/img/knucklebones.png"
+        "image": "assets/img/knucklebones.png",
+        "highlighted": false
     },
     {
         "id": 9,
@@ -92,11 +132,18 @@
         "category": "Web_Dev",
         "desc": "A standalone, modular tournament bracket renderer for HTML5 Canvas.",
         "fullDesc": "A highly customizable and performance-oriented engine for displaying tournament progression on HTML5 Canvas. It features interactive camera controls (pan and zoom), smart constraints, comprehensive visual themes, dynamic layouts (single and split), and adaptive box sizing. Built entirely with vanilla JavaScript and zero dependencies. Created for a tournament management college project.",
-        "tech": ["HTML", "JavaScript", "npm", "Vitest"],
+        "tech": [
+            "HTML",
+            "JavaScript",
+            "npm",
+            "Vitest"
+        ],
         "github": "https://github.com/marcmeru11/TournamentVisualizer",
         "link": "https://www.npmjs.com/package/tournament-visualizer",
         "icon": "trophy-outline",
-        "image": "assets/img/tournament-visualizer.png"
+        "image": "assets/img/tournament-visualizer.png",
+        "highlighted": true,
+        "featuredOrder": 3
     },
     {
         "id": 10,
@@ -104,11 +151,17 @@
         "category": "Web_Dev Videogame",
         "desc": "A web adaptation of a popular social guessing game for local multiplayer.",
         "fullDesc": "MindLink is a web app designed to play a social guessing game with your friends on a single device. One player acts as the Psychic giving a clue, and the rest of the team must guess where on a hidden spectrum the clue belongs. It features customizable word packs, JSON import/export, and dynamic scoring with smooth animations.",
-        "tech": ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        "tech": [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Framer Motion"
+        ],
         "github": "https://github.com/marcmeru11/mindlink",
         "link": "https://marcmeru.dev/mindlink",
         "icon": "game-controller-outline",
-        "image": "assets/img/mindlink.png"
+        "image": "assets/img/mindlink.png",
+        "highlighted": false
     },
     {
         "id": 11,
@@ -116,10 +169,21 @@
         "category": "Cybersecurity Vulnerability_Analysis DevOps Linux Team_Project",
         "desc": "A security-analysis pipeline developed for a real company as a team project, analyzing Yocto/Linux images with SBOM generation, CVE matching, ELF hardening checks, and static CWE analysis.",
         "fullDesc": "Developed for a real company as a team class project at Central Connecticut State University (CCSU) during my exchange semester. The project began with seven students and was completed by six. It analyzes Linux root filesystem archives by safely extracting their contents, generating an SPDX software bill of materials (SBOM) with Syft, matching packages against known vulnerabilities with Grype, and checking ELF binaries for hardening properties and suspected weaknesses with cwe_checker and Ghidra. The pipeline produces machine-readable reports and supports containerized runs with Docker.",
-        "tech": ["Python", "Java", "Docker", "Syft", "Grype", "Ghidra", "Yocto", "Linux"],
+        "tech": [
+            "Python",
+            "Java",
+            "Docker",
+            "Syft",
+            "Grype",
+            "Ghidra",
+            "Yocto",
+            "Linux"
+        ],
         "github": "https://github.com/Central-Cybersecurity-Center/Image-Composition-and-Vulnerability-Analysis-Pipeline",
         "link": "",
         "icon": "shield-checkmark-outline",
-        "image": "assets/img/yocto-image-analyzer.png"
+        "image": "assets/img/yocto-image-analyzer.png",
+        "highlighted": true,
+        "featuredOrder": 1
     }
 ]
