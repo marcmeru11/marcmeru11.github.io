@@ -17,7 +17,8 @@
           "disabled": false
         },
         "throttlingMethod": "simulate"
-      }
+      },
+      "startServerReadyPattern": "Available on:"
     },
     "upload": {
       "target": "filesystem",
