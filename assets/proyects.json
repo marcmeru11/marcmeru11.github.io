@@ -13,7 +13,7 @@
         "github": "https://github.com/marcmeru11/Formulane",
         "link": "https://chromewebstore.google.com/detail/bbakajdpnndfiikameiphgolljmiddjo",
         "icon": "logo-chrome",
-        "downloads": "15+",
+        "downloads": "20+",
         "image": "assets/img/formulane.png",
         "highlighted": true,
         "featuredOrder": 4
@@ -33,7 +33,7 @@
         "github": "https://github.com/marcmeru11/HKSEasyMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/588",
         "icon": "game-controller-outline",
-        "downloads": "1300+",
+        "downloads": "1400+",
         "image": "assets/img/easyMod.webp",
         "highlighted": false
     },
@@ -52,7 +52,7 @@
         "github": "https://github.com/marcmeru11/HKSEnhancedEggOfFlealiaMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/628",
         "icon": "game-controller-outline",
-        "downloads": "1700+",
+        "downloads": "1800+",
         "image": "assets/img/eggFlealia.webp",
         "highlighted": true,
         "featuredOrder": 2
@@ -142,7 +142,7 @@
         "link": "https://www.npmjs.com/package/tournament-visualizer",
         "icon": "trophy-outline",
         "image": "assets/img/tournament-visualizer.png",
-        "highlighted": true,
+        "highlighted": false,
         "featuredOrder": 3
     },
     {
@@ -185,5 +185,33 @@
         "image": "assets/img/yocto-image-analyzer.png",
         "highlighted": true,
         "featuredOrder": 1
+    },
+    {
+        "id": 12,
+        "title": "Vulnasaur",
+        "category": "Cybersecurity Linux Vulnerability_Analysis DevOps Windows Desktop_App",
+        "desc": "A desktop vulnerability management tool built with Rust and Tauri. Discovers installed software, identifies known vulnerabilities, and provides controlled security update and remediation workflows.",
+        "fullDesc": "Developed as a local-first software inventory and vulnerability management application, combining a Rust core, a command-line interface and a Tauri desktop frontend. It discovers installed software on Debian/Ubuntu Linux and includes an initial Windows inventory adapter for Registry and AppX/MSIX applications. The vulnerability analysis integrates OSV with additional CVSS and exploitation intelligence from NVD and CISA KEV. It provides searchable vulnerability reports, inventory history, package comparisons and a remediation queue. On supported Linux systems, it can evaluate available security updates, simulate package changes and apply approved updates through apt and PolicyKit authorization. Local inventory and reports are stored in an encrypted SQLite database using SQLCipher.",
+        "tech": [
+            "Rust",
+            "Tauri",
+            "JavaScript",
+            "HTML",
+            "CSS",
+            "SQLite",
+            "SQLCipher",
+            "OSV",
+            "NVD",
+            "CISA KEV",
+            "Linux",
+            "Windows"
+        ],
+        "github": "https://github.com/marcmeru11/Vulnasaur",
+        "link": "",
+        "icon": "shield-checkmark-outline",
+        "image": "assets/img/Vulnasaur.png",
+        "highlighted": true,
+        "featuredOrder": 0
     }
+
 ]
