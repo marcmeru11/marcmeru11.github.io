@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://marcmeru.dev/schemas/project.schema.json",
+  "title": "MarcMeRu portfolio project",
+  "description": "Project data consumed by the portfolio. Extended metadata is optional to preserve compatibility with existing entries.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "title", "category", "desc", "tech"],
+    "properties": {
+      "id": { "type": "integer", "minimum": 1 },
+      "title": { "type": "string", "minLength": 1 },
+      "category": { "type": "string", "minLength": 1 },
+      "desc": { "type": "string", "minLength": 1 },
+      "fullDesc": { "type": "string" },
+      "tech": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+      "github": { "type": "string" },
+      "link": { "type": "string" },
+      "icon": { "type": "string" },
+      "image": { "type": "string" },
+      "highlighted": { "type": "boolean" },
+      "featuredOrder": { "type": "integer", "minimum": 0 },
+      "downloads": { "type": "number", "minimum": 0 },
+      "downloadsLabel": { "type": "string" },
+      "downloadsUpdatedAt": { "type": "string", "format": "date-time" },
+      "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+      "role": { "type": "string" },
+      "status": { "type": "string" },
+      "features": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+      "screenshots": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+      "architecture": { "type": "string" },
+      "metrics": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["label", "value"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "value": { "type": ["string", "number"] }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": true
+  }
+}
