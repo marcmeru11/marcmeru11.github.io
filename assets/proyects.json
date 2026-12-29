@@ -13,11 +13,12 @@
         "github": "https://github.com/marcmeru11/Formulane",
         "link": "https://chromewebstore.google.com/detail/bbakajdpnndfiikameiphgolljmiddjo",
         "icon": "logo-chrome",
-        "downloads": "20+",
+        "downloads": 20,
         "image": "assets/img/formulane.png",
         "highlighted": true,
         "featuredOrder": 4,
-        "downloadsLabel": "users"
+        "downloadsLabel": "users",
+        "downloadsUpdatedAt": "2026-12-29T11:45:00Z"
     },
     {
         "id": 2,
