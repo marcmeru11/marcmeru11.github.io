@@ -12,7 +12,9 @@
     "validate:data": "ajv validate -s schemas/project.schema.json -d assets/proyects.json --spec=draft2020 -c ajv-formats",
     "validate:assets": "node scripts/validate-assets.mjs",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run validate:data && npm run validate:assets && npm run test:e2e"
+    "check": "npm run lint && npm run validate:data && npm run validate:assets && npm run test:e2e",
+    "optimize": "node scripts/optimize-assets.mjs",
+    "optimize:audit": "node scripts/optimize-assets.mjs --gzip"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",
