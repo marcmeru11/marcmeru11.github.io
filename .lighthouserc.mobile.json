@@ -5,7 +5,7 @@
         "http://localhost:4173/"
       ],
       "numberOfRuns": 3,
-      "startServerCommand": "npx http-server . -p 4173 -c-1",
+      "startServerCommand": "npx http-server . -p 4173 -c-1 -g",
       "startServerReadyTimeout": 30000,
       "settings": {
         "formFactor": "mobile",
