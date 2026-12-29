@@ -23,7 +23,7 @@ test('project modal only exposes configured links', async ({ page }) => {
     const github = modal.locator('#modal-github');
     const projectLink = modal.locator('#modal-link');
     await expect(github).toBeVisible();
-    await expect(projectLink).toBeVisible();
+    await expect(projectLink).toBeHidden();
     await page.keyboard.press('Escape');
     await expect(modal).not.toHaveClass(/active/);
 });
