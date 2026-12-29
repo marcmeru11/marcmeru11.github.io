@@ -48,6 +48,17 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install image converter
+        run: npm install --no-save --no-package-lock sharp@0.34.5 --no-audit --no-fund
+
+      - name: Convert raster images to WebP
+        run: node scripts/convert-images-to-webp.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
