@@ -227,14 +227,14 @@ function openProjectModal(project) {
     }
 
     modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
     document.body.classList.add('modal-open');
     modalClose.focus();
 }
 
 function closeProjectModal() {
     modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
     document.body.classList.remove('modal-open');
     if (lastFocusedElement) lastFocusedElement.focus();
 }
@@ -246,13 +246,13 @@ modalViewFull.addEventListener('click', () => {
     if (!image) return;
     lightboxImage.src = image.src;
     lightboxModal.classList.add('active');
-    lightboxModal.setAttribute('aria-hidden', 'false');
+    lightboxModal.inert = false;
     document.body.classList.add('lightbox-open');
     lightboxClose.focus();
 });
 function closeLightbox() {
     lightboxModal.classList.remove('active');
-    lightboxModal.setAttribute('aria-hidden', 'true');
+    lightboxModal.inert = true;
     document.body.classList.remove('lightbox-open');
 }
 lightboxClose.addEventListener('click', closeLightbox);
