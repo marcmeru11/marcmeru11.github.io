@@ -105,7 +105,7 @@ test('project modal also closes when its overlay is clicked', async ({ page }) =
     const modal = page.locator('#project-modal');
     await expect(modal).toHaveClass(/active/);
     // Click the overlay near its top-left corner, outside the centered modal container.
-    await modal.locator('.modal-overlay').click({ position: { x: 8, y: 8 }, force: true });
+    await modal.locator('.modal-overlay').click({ position: { x: 1, y: 1 }, force: true });
     await expect(modal).not.toHaveClass(/active/);
 });
 
