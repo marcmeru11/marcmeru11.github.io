@@ -37,6 +37,9 @@ jobs:
       - name: Prepare production images
         run: node scripts/convert-images-to-webp.mjs
 
+      - name: Minify assets and prepare compressed Lighthouse fixtures
+        run: npm run optimize:audit
+
       - name: Audit mobile performance with Lighthouse CI
         run: npx --yes @lhci/cli@0.15.x autorun --config=.lighthouserc.mobile.json
 
@@ -80,6 +83,9 @@ jobs:
 
       - name: Convert raster images to WebP
         run: node scripts/convert-images-to-webp.mjs
+
+      - name: Minify production CSS and JavaScript
+        run: npm run optimize
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
