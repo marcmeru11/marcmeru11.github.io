@@ -13,12 +13,12 @@
         "github": "https://github.com/marcmeru11/Formulane",
         "link": "https://chromewebstore.google.com/detail/bbakajdpnndfiikameiphgolljmiddjo",
         "icon": "logo-chrome",
-        "downloads": 20,
+        "downloads": 17,
         "image": "assets/img/formulane.png",
         "highlighted": true,
         "featuredOrder": 4,
         "downloadsLabel": "users",
-        "downloadsUpdatedAt": "2026-12-29T11:45:00Z"
+        "downloadsUpdatedAt": "2026-12-31T15:17:08Z"
     },
     {
         "id": 2,
@@ -35,11 +35,11 @@
         "github": "https://github.com/marcmeru11/HKSEasyMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/588",
         "icon": "game-controller-outline",
-        "downloads": 1397,
+        "downloads": 1398,
         "image": "assets/img/easyMod.webp",
         "highlighted": false,
         "downloadsLabel": "downloads",
-        "downloadsUpdatedAt": "2026-12-29T11:47:58Z"
+        "downloadsUpdatedAt": "2026-12-31T15:17:08Z"
     },
     {
         "id": 3,
@@ -56,12 +56,12 @@
         "github": "https://github.com/marcmeru11/HKSEnhancedEggOfFlealiaMod",
         "link": "https://www.nexusmods.com/hollowknightsilksong/mods/628",
         "icon": "game-controller-outline",
-        "downloads": 1838,
+        "downloads": 1843,
         "image": "assets/img/eggFlealia.webp",
         "highlighted": true,
         "featuredOrder": 2,
         "downloadsLabel": "downloads",
-        "downloadsUpdatedAt": "2026-12-29T11:47:58Z"
+        "downloadsUpdatedAt": "2026-12-31T15:17:08Z"
     },
     {
         "id": 4,
